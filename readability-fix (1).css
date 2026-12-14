@@ -1,0 +1,88 @@
+/* =====================================================
+   READABILITY + OVERLAP FIX  (paste at the very bottom)
+   ===================================================== */
+
+/* 1. Bigger, clearer base text */
+html{font-size:17px}
+body{line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+:root{--f-spec:"Manrope","Segoe UI",system-ui,sans-serif}      /* specs no longer in tiny monospace */
+html[data-theme="dark"]{--muted:#b4c2da}
+html[data-theme="light"]{--muted:#44526b}
+.muted{font-size:.95rem}
+.small{font-size:.92rem}
+
+/* 2. Specs, labels and pills: readable size */
+.specs{font-size:.92rem;line-height:1.45}
+.vlabel{font-size:.85rem}
+.pill{font-size:.85rem;padding:7px 11px;font-weight:600}
+.lrow .ln small,.item small{font-size:.85rem;line-height:1.4}
+.lrow .ln b,.item .n{font-size:1.05rem}
+.brand{font-size:.88rem}
+.card h3{font-size:1.25rem}
+.price{font-size:1.5rem}
+.trust span,.paysteps span{font-size:.95rem}
+label{font-size:.95rem}
+.announce{font-size:.92rem;line-height:1.4}
+
+/* 3. Slider: text and picture can never sit on each other */
+.st{max-width:min(520px,62%)}
+.st h2{font-size:clamp(1.7rem,4vw,3rem)}
+.st .btn{white-space:nowrap;padding:11px 22px;font-size:1rem}
+@media (max-width:700px){
+  .sl-wrap{height:auto;min-height:340px}
+  .st{max-width:100%}
+  .st h2{font-size:1.65rem}
+  .st p{font-size:.95rem;margin:8px 0 16px}
+  .slide .semo,.slide .sc,.slide .scard{transform:scale(.7);opacity:.9}
+}
+
+/* 4. WhatsApp button: smaller on phones, never on top of the Add buttons */
+.wafloat{z-index:12}
+@media (max-width:700px){
+  .wafloat{right:12px;bottom:12px;width:54px;height:54px;padding:0;font-size:0;display:grid;place-items:center}
+  .wafloat::before{content:"💬";font-size:1.6rem;line-height:1}
+  body{padding-bottom:78px}                       /* room so nothing hides under it */
+}
+
+/* 5. Toast stays fully hidden until used */
+#toast{opacity:0;visibility:hidden;transition:transform .25s,opacity .25s,visibility .25s}
+#toast.show{opacity:1;visibility:visible}
+
+/* 6. Cart header: title on one line, small Close button */
+.drawer-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.drawer-head h2{font-size:1.5rem;white-space:nowrap}
+#drawer .drawer-head .btn{flex:0 0 auto;width:auto;min-width:0;padding:9px 18px}
+
+/* 7. Price list rows: give names room, keep Add button clear */
+.lrow{gap:12px;align-items:center}
+.lrow .ln{min-width:0}
+.lrow .lp{font-size:1.05rem}
+.lrow .btn{padding:8px 14px;font-size:.95rem;flex:0 0 auto}
+
+/* 8. Product cards on small screens */
+@media (max-width:700px){
+  .card h3{font-size:1.1rem}
+  .price{font-size:1.2rem}
+  .pill{font-size:.8rem;padding:6px 9px}
+}
+
+/* 9. Sticky header never covers the section you jump to */
+html{scroll-padding-top:110px}
+
+/* 10. Header stays tidy on phones: logo + switch + cart on row 1, search on row 2 */
+.topbar{flex-wrap:wrap}
+.logo img{height:46px;width:auto;max-width:150px;object-fit:contain}
+.topbar .theme{margin-left:auto}
+@media (max-width:700px){
+  .topbar{gap:10px;padding:8px 12px}
+  .topbar input[type="search"]{flex:1 1 100%;order:5;font-size:1rem}
+  .cartbtn{padding:9px 16px}
+  .tlabel{display:none}
+}
+
+/* 11. Product card: a little air under the photo */
+.body{padding:16px;gap:7px}
+
+/* 12. WhatsApp button slides away while you scroll down, back when you scroll up */
+.wafloat{transition:transform .3s ease,opacity .3s ease}
+.wafloat.away{transform:translateY(90px);opacity:0;pointer-events:none}

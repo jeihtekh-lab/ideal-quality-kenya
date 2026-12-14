@@ -1,0 +1,10 @@
+/* WhatsApp button hides while scrolling down, returns when scrolling up */
+(() => {
+  const w = document.getElementById("waFloat"); if (!w) return;
+  let y = window.scrollY;
+  window.addEventListener("scroll", () => {
+    const n = window.scrollY;
+    w.classList.toggle("away", n > y && n > 300);
+    y = n;
+  }, { passive: true });
+})();

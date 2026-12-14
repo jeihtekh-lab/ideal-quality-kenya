@@ -1,0 +1,6 @@
+# Local Netlify folder
+.netlify
+
+projects/splitsmart/node_modules/
+projects/splitsmart/dist/
+.DS_Store

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ideal Quality Kenya | Where Price Meets Quality</title>
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Space+Grotesk:wght@500;700&family=DM+Mono:wght@400;500&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem("iq-theme")||"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="bg" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
+
+  <div class="announce">Order With Us, pay with M-Pesa. Ask us about delivery to your town.</div>
+
+  <header class="topbar">
+    <a class="logo" href="#top"><img src="logo.png" alt="Ideal Quality Kenya"></a>
+    <input id="search" type="search" placeholder="Search phones, laptops, accessories…" aria-label="Search phones">
+    <label class="theme" title="Tick for light mode"><input type="checkbox" id="themeTick" aria-label="Light mode"><span class="track"><span class="knob"></span></span><span class="tlabel" id="themeLabel">Dark</span></label>
+    <button class="btn primary cartbtn" id="openCart">Cart <span class="badge" id="count">0</span></button>
+  </header>
+
+  <nav class="cats" id="chips" aria-label="Categories"></nav>
+
+  <section class="slider" id="top" aria-roledescription="carousel" aria-label="Featured offers">
+    <h1 class="sr">Ideal Quality Kenya. Where Price Meets Quality.</h1>
+    <div class="sl-wrap" id="slWrap">
+      <div id="slides"></div>
+      <button class="arrow prev" data-step="-1" aria-label="Previous slide">&#8249;</button>
+      <button class="arrow next" data-step="1" aria-label="Next slide">&#8250;</button>
+      <div class="dots" id="dots"></div>
+    </div>
+  </section>
+
+  <section class="trust">
+    <div><b>Genuine products</b><span>Brands you know</span></div>
+    <div><b>Fair prices</b><span>Listed openly</span></div>
+    <div><b>Pay by M-Pesa</b><span>0706900224</span></div>
+    <div><b>Fast replies</b><span>Chat on WhatsApp</span></div>
+  </section>
+  <main id="shop" class="shop-layout">
+
+    <div class="sb-backdrop" id="sbBackdrop"></div>
+
+    <aside class="sidebar" id="sidebar" aria-label="Filters">
+      <div class="sb-head">
+        <h3>Filters</h3>
+        <button class="btn sb-close" id="sbClose">Done</button>
+      </div>
+
+      <div class="sb-block">
+        <h4>Price</h4>
+        <div class="price-out"><span id="pMinOut">KES 0</span><span id="pMaxOut">No limit</span></div>
+        <input type="range" id="priceRange" min="0" max="100000" step="500" value="100000" aria-label="Maximum price">
+        <div class="price-chips" id="priceChips"></div>
+      </div>
+
+      <div class="sb-block">
+        <h4>Brand</h4>
+        <div class="brand-list" id="brandList"></div>
+      </div>
+
+      <button class="btn sb-reset" id="sbReset">Clear filters</button>
+    </aside>
+
+    <div class="shop-main">
+      <div class="shop-head">
+        <div>
+          <h2 id="shopTitle">Smartphones</h2>
+          <p class="muted" id="shopCount"></p>
+        </div>
+        <div class="filters">
+          <button class="btn" id="openFilters">Filters</button>
+          <select id="sortSel" aria-label="Sort">
+            <option value="default">Featured</option>
+            <option value="low">Price: low to high</option>
+            <option value="high">Price: high to low</option>
+          </select>
+          <!-- kept hidden because script.js still looks for them -->
+          <select id="brandSel" hidden></select>
+          <select id="budgetSel" hidden><option value="all">Any budget</option></select>
+        </div>
+      </div>
+
+      <div class="grid" id="grid"></div>
+      <p class="empty" id="empty" hidden></p>
+
+      <details class="plist" id="listWrap" open hidden>
+        <summary>More products: price list <span class="muted" id="listCount"></span></summary>
+        <p class="muted small">Photos for these are coming soon. Tap Add to put one in your cart.</p>
+        <div id="listRows"></div>
+      </details>
+    </div>
+  </main>
+
+  <section class="paysec" id="pay">
+    <h2>How to pay</h2>
+    <p class="muted">Send your cart on WhatsApp first. Once we confirm the phone is available, pay by M-Pesa.</p>
+    <div class="paysteps">
+      <div><b>1. Choose</b><span>Add your phones to the cart and tap Send via WhatsApp.</span></div>
+      <div><b>2. Confirm</b><span>We reply to confirm stock, price and delivery.</span></div>
+      <div><b>3. Pay</b><span>Use the M-Pesa number Above, then send us the M-Pesa message.</span></div>
+    </div>
+
+  </section>
+<section id="shopvideo" class="media-sec">
+  <h2>Inside Our Shop</h2>
+  <p class="b-sub">Photos and slides from our team, products, and branches.</p>
+  <div class="ev-grid" aria-label="Inside our shop photo gallery">
+    <!-- Add each photo as a figure with an image and optional caption. -->
+    <figure class="gallery-empty">Shop photos and slides coming soon.</figure>
+  </div>
+</section>
+
+  <section id="branches" class="branches">
+    <h2>Our Branches</h2>
+    <p class="b-sub">Visit us in Embu or Nyeri. Tap Call or WhatsApp to reach the branch.</p>
+
+    <div class="b-grid">
+
+    <article class="b-card">
+      <div class="b-photo"><img src="images/shop-embu-makuti.jpg" alt="Embu Makuti branch" onerror="this.parentNode.classList.add('nophoto');this.remove()"></div>
+      <div class="b-body">
+        <span class="b-tag">Embu</span>
+        <h3>Embu Makuti Building</h3>
+        <p>Next to Neema Opticals</p>
+        <div class="b-actions">
+          <a class="btn primary" href="tel:+254701652060">Call 0701 652 060</a>
+          <a class="btn" href="https://wa.me/254701652060" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Makuti+Building+Embu" target="_blank" rel="noopener">Directions</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="b-card">
+      <div class="b-photo"><img src="images/shop-embu-kk.jpg" alt="Embu K.K Building branch" onerror="this.parentNode.classList.add('nophoto');this.remove()"></div>
+      <div class="b-body">
+        <span class="b-tag">Embu</span>
+        <h3>K.K Building</h3>
+        <p>Kubukubu Road</p>
+        <div class="b-actions">
+          <a class="btn primary" href="tel:+254701652060">Call 0701 652 060</a>
+          <a class="btn" href="https://wa.me/254701652060" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=K.K+Building+Kubukubu+Road+Embu" target="_blank" rel="noopener">Directions</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="b-card">
+      <div class="b-photo"><img src="images/shop-nyeri.jpg" alt="Nyeri branch" onerror="this.parentNode.classList.add('nophoto');this.remove()"></div>
+      <div class="b-body">
+        <span class="b-tag">Nyeri</span>
+        <h3>Homeage Building</h3>
+        <p>Opposite Kwa Kuku</p>
+        <div class="b-actions">
+          <a class="btn primary" href="tel:+254791315050">Call 0791 315 050</a>
+          <a class="btn" href="https://wa.me/254791315050" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Homeage+Building+Nyeri" target="_blank" rel="noopener">Directions</a>
+        </div>
+      </div>
+    </article>
+    </div>
+  </section>
+
+  <footer>
+    <img src="logo.png" alt="Ideal Quality Kenya" class="foot-logo">
+    <p><strong>Ideal Quality Kenya</strong><br>Where Price Meets Quality</p>
+    <p class="muted" id="footContact"></p>
+  </footer>
+
+  <a class="wafloat" id="waFloat" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">Chat on WhatsApp</a>
+  <div id="toast">Added to cart</div>
+
+  <!-- Cart + enquiry drawer -->
+  <div id="overlay">
+    <aside id="drawer">
+      <div class="drawer-head">
+        <h2>Your cart</h2>
+        <button class="btn" id="closeCart">Close</button>
+      </div>
+
+      <div id="items"></div>
+      <div class="total"><span>Total</span><span id="total">KES 0</span></div>
+
+      <div class="paycard mini" id="drawerPay"></div>
+
+      <h3>Send an enquiry</h3>
+      <label for="name">Your name</label>
+      <input id="name" autocomplete="name">
+      <label for="phone">Phone number</label>
+      <input id="phone" type="tel" placeholder="07XX XXX XXX">
+      <label for="msg">Message (optional)</label>
+      <textarea id="msg" rows="3" placeholder="Ask about warranty, delivery, trade-in…"></textarea>
+
+      <p class="err" id="err"></p>
+      <button class="btn primary" id="sendWa">Send via WhatsApp</button>
+      <button class="btn" id="sendMail">Send via email</button>
+    </aside>
+  </div>
+
+  <script src="products.js"></script>
+<script src="laptops.js"></script>
+<script src="accessories.js"></script>
+<script src="slides.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
